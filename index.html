@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>UniReg - Course Registration</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js"></script>
+</head>
+<body>
+  <main class="card">
+    <h1>UniReg</h1>
+    <p class="sub">Register for <strong>Software Testing</strong> (base fee 3000 EGP)</p>
+
+    <form id="reg-form" novalidate>
+      <label for="fullName">Full name</label>
+      <input id="fullName" name="fullName" data-testid="full-name" type="text">
+      <span class="error" id="error-fullName" data-testid="error-fullName"></span>
+
+      <label for="email">Email</label>
+      <input id="email" name="email" data-testid="email" type="text">
+      <span class="error" id="error-email" data-testid="error-email"></span>
+
+      <label for="age">Age</label>
+      <input id="age" name="age" data-testid="age" type="text">
+      <span class="error" id="error-age" data-testid="error-age"></span>
+
+      <label for="password">Password</label>
+      <input id="password" name="password" data-testid="password" type="password">
+      <span class="error" id="error-password" data-testid="error-password"></span>
+
+      <label for="studentType">Student type</label>
+      <select id="studentType" name="studentType" data-testid="student-type">
+        <option>Regular</option>
+        <option>Scholarship</option>
+      </select>
+
+      <label for="gpa">GPA (0.00 - 4.00)</label>
+      <input id="gpa" name="gpa" data-testid="gpa" type="text">
+      <span class="error" id="error-gpa" data-testid="error-gpa"></span>
+
+      <label for="earlyBird">Early-bird registration</label>
+      <select id="earlyBird" name="earlyBird" data-testid="early-bird">
+        <option>No</option>
+        <option>Yes</option>
+      </select>
+
+      <div class="buttons">
+        <button type="submit" data-testid="submit">Register</button>
+        <button type="reset" class="secondary" data-testid="reset">Clear</button>
+      </div>
+    </form>
+
+    <p id="outcome" class="outcome" data-testid="outcome" aria-live="polite"></p>
+  </main>
+</body>
+</html>
