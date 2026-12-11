@@ -45,20 +45,21 @@ To run T2 with one data set, choose a profile (for example `AGE_60`) next to the
 
 ## T3: Password rules (EP + BVA)
 
-T3 checks one password after another in a single run. Click **Clear** between checks.
+T3 fills the other fields once, then checks four passwords one after another in a single run. It was built with **+ > New step / New assertion** and custom XPath selectors.
 
 | # | Step | Target | Value |
 | --- | --- | --- | --- |
-| 1 | Component C1 | | |
-| 2 | Type | `[data-testid="password"]` | Test123 |
-| 3 | Click | `[data-testid="submit"]` | |
-| 4 | Assert *Element has text* | `[data-testid="error-password"]` | Password needs 8-16 chars, 1 uppercase, 1 digit |
-| 5 | Click | `[data-testid="reset"]` | |
-| 6-9 | Same 4 steps | | testing123 (no uppercase) |
-| 10-13 | Same 4 steps | | TestingTesting123 (17 characters) |
-| 14 | Type | `[data-testid="password"]` | Testing1 (8 characters, valid) |
-| 15 | Click | `[data-testid="submit"]` | |
-| 16 | Assert *Element has text* | `[data-testid="error-password"]` | *(empty)*. Alternatively, use *Page does not show specific text* with the error message |
+| 1 | Go to URL | | https://kareemfeteh.github.io/bugbug-demo/ |
+| 2-5 | Type text | full-name, email, age, gpa | Mona Ahmed, mona@test.com, 25, 3.0 |
+| 6 | Type text | `//*[@data-testid="password"]` | Test123 (7 chars, too short) |
+| 7 | Click | `//*[@data-testid="submit"]` | |
+| 8 | Assert *Element has text* | `//*[@data-testid="error-password"]` | Password needs 8-16 chars, 1 uppercase, 1 digit |
+| 9 | Clear input | `//*[@data-testid="password"]` | |
+| 10-13 | Same 4 steps | | testing123 (no uppercase) |
+| 14-17 | Same 4 steps | | TestingTesting123 (17 chars, too long) |
+| 18 | Type text | password | Testing1 (8 chars, valid) |
+| 19 | Click | submit | |
+| 20 | Assert *Element has text* | `//*[@data-testid="outcome"]` | Registered - fee: 3000 EGP |
 
 ## Suite
 
