@@ -1,5 +1,5 @@
 // UniReg - course registration logic (System Under Test for the BugBug demo)
-// NOTE: this file contains TWO seeded defects on purpose (see README "Seeded defects").
+// NOTE: the two seeded defects (BUG-001, BUG-002) are fixed on this branch.
 
 const COURSE_FEE = 3000; // EGP, "Software Testing" course
 
@@ -20,8 +20,8 @@ function validate(data) {
 
   // Age: whole number from 18 to 60 inclusive
   const age = Number(data.age);
-  // DEFECT #1 (boundary): the upper bound should be inclusive (age <= 60)
-  if (!Number.isInteger(age) || age < 18 || !(age < 60)) {
+  // Fixed BUG-001: upper bound is inclusive (60 is valid)
+  if (!Number.isInteger(age) || age < 18 || age > 60) {
     errors.age = "Age must be between 18 and 60";
   }
 
@@ -51,9 +51,8 @@ function discount(studentType, gpa, earlyBird) {
   const scholar = studentType === "Scholarship";
   const early = earlyBird === "Yes";
   if (scholar && Number(gpa) >= 3.5) return 100;
-  // DEFECT #2 (decision table): the early-bird extra 10% is forgotten
-  // for scholarship students with GPA < 3.5 (should return early ? 60 : 50)
-  if (scholar) return 50;
+  // Fixed BUG-002: scholarship + GPA < 3.5 gets 60% with early bird, else 50%
+  if (scholar) return early ? 60 : 50;
   return early ? 10 : 0;
 }
 
